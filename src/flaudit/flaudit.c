@@ -87,12 +87,12 @@ static void res_uidgid(const int uid, const int gid, char *user, char *group)
     if ((pwd = getpwuid(uid)) != NULL)
         sprintf(user, "%s", pwd->pw_name);
     else
-        sprintf(user, "%s", uid);
+        sprintf(user, "%d", uid);
 
     if ((grp = getgrgid(gid)) != NULL)
         sprintf(group, "%s", grp->gr_name);
     else
-        sprintf(group, "%s", gid);
+        sprintf(group, "%d", gid);
 }
 
 static int flaudit_writerec(const char *device, struct changelog_rec *rec)
